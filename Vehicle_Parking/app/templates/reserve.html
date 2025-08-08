@@ -1,0 +1,23 @@
+<!-- app/templates/reserve.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reserve Parking - {{ lot.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Reserve Parking in {{ lot.name }}</h2>
+        <form method="POST">
+            <label for="vehicle_number">Vehicle Number:</label>
+            <input type="text" name="vehicle_number" id="vehicle_number" required>
+            <br><br>
+            <button type="submit">Reserve Spot</button>
+        </form>
+
+        <br>
+        <a href="{{ url_for('main.dashboard') }}">Cancel and Go Back</a>
+    </div>
+</body>
+</html>

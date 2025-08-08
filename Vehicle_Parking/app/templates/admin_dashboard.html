@@ -1,0 +1,58 @@
+<!-- app/templates/admin_dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Admin Dashboard</h2>
+        <a href="{{ url_for('main.logout') }}">Logout</a>
+
+        <h3>Add Parking Lot</h3>
+        <form action="{{ url_for('main.add_lot') }}" method="POST">
+            <input type="text" name="name" placeholder="Lot Name" required>
+            <input type="text" name="address" placeholder="Address" required>
+            <input type="text" name="pin_code" placeholder="Pin Code" required>
+            <input type="number" name="price" placeholder="Price per hour" step="0.1" required>
+            <input type="number" name="max_spots" placeholder="Total Spots" required>
+            <button type="submit">Add Lot</button>
+        </form>
+
+        <h3>Existing Lots</h3>
+        {% if lot_data %}
+            <ul>
+            {% for entry in lot_data %}
+                <li style="margin-bottom: 20px; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                    <strong>{{ entry.lot.name }}</strong><br>
+                    Address: {{ entry.lot.address }}, Pin: {{ entry.lot.pin_code }}<br>
+                    ₹{{ entry.lot.price }}/hr — Total Spots: {{ entry.total_spots }}, Available: {{ entry.available_spots }}
+
+                    <form action="{{ url_for('main.add_spot', lot_id=entry.lot.id) }}" method="POST" style="display:inline;">
+                        <button type="submit">+1 Spot</button>
+                    </form>
+                    <form action="{{ url_for('main.delete_lot', lot_id=entry.lot.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" onclick="return confirm('Are you sure you want to delete this lot?')">Delete</button>
+                    </form>
+
+                    <h4>Current Reservations</h4>
+                    {% if entry.reservations %}
+                        <ul>
+                        {% for res in entry.reservations %}
+                            <li>User: <strong>{{ res.user.username }}</strong> | Vehicle: {{ res.vehicle_number }} | Check-in: {{ res.checkin.strftime('%Y-%m-%d %H:%M') }}</li>
+                        {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p>No current reservations.</p>
+                    {% endif %}
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>No lots added yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
